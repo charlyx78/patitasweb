@@ -1,0 +1,14 @@
+{
+    "name": "vendor/patitasweb",
+    "require": {
+        "twitter/bootstrap": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "ModelsPatitasWeb\\": "Models.PatitasWeb/",
+            "DataAccessPatitasWeb\\": "DataAccess.PatitasWeb/",
+            "BusinessLogicPatitasWeb\\": "BusinessLogic.PatitasWeb/",
+            "CommonPatitasWeb\\": "Common.PatitasWeb/"
+        }
+    }
+}
