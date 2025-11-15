@@ -1,6 +1,6 @@
 <?php 
 include_once ("./Layout/header.php");
-include_once ("../../Common.PatitasWeb/ValidarAccesoGeneral.php");
+include_once("../../Common.PatitasWeb/ValidarVeterinarioRegistrado.php");
 ?>
 
 <?php

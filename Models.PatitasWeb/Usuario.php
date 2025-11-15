@@ -3,7 +3,7 @@
 namespace ModelsPatitasWeb;
 
 class Usuario {
-    public $Id;
+    public $IdUsuario;
     public $Nombre;
     public $ApellidoPaterno;
     public $ApellidoMaterno;

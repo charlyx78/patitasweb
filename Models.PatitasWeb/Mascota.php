@@ -3,11 +3,11 @@
 namespace ModelsPatitasWeb;
 
 class Mascota {
-    public $idMascota;
-    public $nombre;
-    public $especie;
-    public $raza;
-    public $sexo;
-    public $fechaNacimiento;
-    public $idDuenio;
+    public $Id;
+    public $Nombre;
+    public $Especie;
+    public $Raza;
+    public $Sexo;
+    public $FechaNacimiento;
+    public $Usuario;
 }

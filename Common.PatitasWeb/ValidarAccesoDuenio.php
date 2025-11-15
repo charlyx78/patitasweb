@@ -1,9 +1,9 @@
 <?php
 
-if($usuarioSesion == null) {
-    header("location: login.php");
-}
+namespace CommonPatitasWeb;
 
-if($usuarioSesion->EsVeterinario == true) {
-    header("location: login.php");
+require_once __DIR__ . '/Constants.php';
+
+if($usuarioSesion["Rol"] != Constants::$NOMBRE_ROL_DUENIO) {
+    header("location: home.php");
 }

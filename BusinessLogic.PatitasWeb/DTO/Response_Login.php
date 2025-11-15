@@ -1,13 +1,15 @@
-
 <?php
 
-namespace BusinessLogic;
+namespace BusinessLogicPatitasWeb\DTO;
 
-use DataAccess\DataAccess_Usuarios;
+require_once __DIR__ . '/Response.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
+
+use CommonPatitasWeb\Constants;
+use DataAccessPatitasWeb\DataAccess_Usuarios;
 
 class ResponseLogin extends Response
 {
-
     private DataAccess_Usuarios $_da;
 
     public $usuario;
@@ -23,6 +25,11 @@ class ResponseLogin extends Response
 
         if (!$this->_da->isOk()) {
             $this->errorMessage = $this->_da->errorMessage;
+            return;
+        }
+
+        if ($this->usuario  == null) {
+            $this->errorMessage = "Usuario o contraseña incorrectos, por favor verifique la información e intentélo de nuevo.";
             return;
         }
 
@@ -50,14 +57,29 @@ if (!$response->isOK()) {
     exit;
 }
 
-$usuarioSesion = $response->usuario;
+$usuarioSesion = $response->usuario[0];
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if ($usuarioSesion["Rol"] == Constants::$NOMBRE_ROL_VETERINARIO) {
+    $responseObtenerVeterinario = new Response_ObtenerVeterinarioPorUsuario();
+    $responseObtenerVeterinario->ObtenerVeterinarioPorUsuario($usuarioSesion["Id"]);
+
+    if (!$responseObtenerVeterinario->isOK()) {
+        http_response_code(500);
+        echo json_encode(["message" => $responseObtenerVeterinario->errorMessage]);
+        exit;
+    }
+
+    $veterinarioSesion = $responseObtenerVeterinario->Veterinario;
+
+    $_SESSION["veterinarioSesion"] = serialize($veterinarioSesion);
+}
+
 $_SESSION["usuarioSesion"] = serialize($usuarioSesion);
 
 http_response_code(200);
-echo json_encode(["message" => "Inicio de sesión exitoso"]);
-exit();
+echo json_encode(["message" => "Inicio de sesión exitoso!"]);
+exit;

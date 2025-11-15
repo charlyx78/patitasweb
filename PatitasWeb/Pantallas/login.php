@@ -7,12 +7,12 @@ if ($usuarioSesion != null) {
 }
 ?>
 
-<h3 class="fw-bold">Inicio de sesión</h3>
+<h3 class="fw-bold text-center">Inicio de sesión</h3>
 
-<form method="post" id="formLogin" class="card card-body">
+<form method="post" id="formLogin" class="card card-body w-50 my-0 mx-auto">
     <div class="mb-3">
-        <label for="usuario">Usuario</label>
-        <input class="form-control" name="usuario" type="text" />
+        <label for="correo">Usuario</label>
+        <input class="form-control" name="correo" type="text" />
     </div>
     <div class="mb-4">
         <label for="contrasenia">Contraseña</label>
@@ -32,7 +32,7 @@ if ($usuarioSesion != null) {
         var formData = $(this).serialize();
 
         $.ajax({
-            url: "../../BusinessLogic.PatitasWeb/DTO/ResponseLogin.php",
+            url: "../../BusinessLogic.PatitasWeb/DTO/Response_Login.php",
             method: "post",
             data: formData,
             success: function(response) {

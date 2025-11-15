@@ -48,7 +48,7 @@ class DataAccess
         }
     }
 
-    public function getwithParams($storedProcedure, $parameters)
+    public function getWithParams($storedProcedure, $parameters)
     {
         $output = [];
 
